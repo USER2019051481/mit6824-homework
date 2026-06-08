@@ -18,15 +18,21 @@ func DPrintf(format string, a ...interface{}) (n int, err error) {
 	return
 }
 
+type KeyValue struct{
+	Value string
+	Version rpc.Tversion
+}
 
 type KVServer struct {
 	mu sync.Mutex
-
+	store map[string]KeyValue
 	// Your definitions here.
 }
 
 func MakeKVServer() *KVServer {
-	kv := &KVServer{}
+	kv := &KVServer{
+		store: make(map[string]KeyValue),
+	}
 	// Your code here.
 	return kv
 }
@@ -34,6 +40,17 @@ func MakeKVServer() *KVServer {
 // Get returns the value and version for args.Key, if args.Key
 // exists. Otherwise, Get returns ErrNoKey.
 func (kv *KVServer) Get(args *rpc.GetArgs, reply *rpc.GetReply) {
+	kv.mu.Lock()
+	defer kv.mu.Unlock()
+
+	kvp, ok := kv.store[args.Key]
+	if !ok{
+		reply.Err = rpc.ErrNoKey
+		return
+	}
+	reply.Value = kvp.Value
+	reply.Version = kvp.Version
+	reply.Err = rpc.OK
 	// Your code here.
 }
 
@@ -43,6 +60,36 @@ func (kv *KVServer) Get(args *rpc.GetArgs, reply *rpc.GetReply) {
 // args.Version is 0, and returns ErrNoKey otherwise.
 func (kv *KVServer) Put(args *rpc.PutArgs, reply *rpc.PutReply) {
 	// Your code here.
+	kv.mu.Lock()
+	defer kv.mu.Unlock()
+	kvp, ok := kv.store[args.Key]
+	DPrintf("ok = %v,kvp.Versio = %d\n", ok, kvp.Version)
+	if !ok{
+		if args.Version == 0{
+			kv.store[args.Key] = KeyValue{
+				Value: args.Value,
+				Version: 1,
+			}
+			reply.Err = rpc.OK
+		}else{
+			// Version > 0 但 key 不存在
+			reply.Err = rpc.ErrNoKey
+		}
+		DPrintf("reply.Err: %s\n",reply.Err)
+		return
+	}
+
+	if args.Version != kvp.Version{
+		DPrintf("args.Version != kvp.Version")
+		reply.Err = rpc.ErrVersion
+		return
+	}
+
+	kv.store[args.Key] = KeyValue{
+		Value: args.Value,
+		Version: args.Version + 1,
+	}
+	reply.Err = rpc.OK
 }
 
 

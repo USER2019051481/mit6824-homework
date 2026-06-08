@@ -1,0 +1,944 @@
+go build -race -o main/mrsequential main/mrsequential.go
+go build -race -o main/mrcoordinator main/mrcoordinator.go
+go build -race -o main/mrworker main/mrworker.go&
+(cd mrapps && go build -race -buildmode=plugin wc.go) || exit 1
+(cd mrapps && go build -race -buildmode=plugin indexer.go) || exit 1
+(cd mrapps && go build -race -buildmode=plugin mtiming.go) || exit 1
+(cd mrapps && go build -race -buildmode=plugin rtiming.go) || exit 1
+(cd mrapps && go build -race -buildmode=plugin jobcount.go) || exit 1
+(cd mrapps && go build -race -buildmode=plugin early_exit.go) || exit 1
+(cd mrapps && go build -race -buildmode=plugin crash.go) || exit 1
+(cd mrapps && go build -race -buildmode=plugin nocrash.go) || exit 1
+cd mr; go test -v -race 
+=== RUN   TestWc
+2026/05/23 16:30:16 Coordinator initialized: 8 map tasks, 10 reduce tasks
+Worker 4381: got map task 0 on file ../../main/pg-frankenstein.txt
+Worker 4379: got map task 1 on file ../../main/pg-metamorphosis.txt
+Worker 4380: got map task 2 on file ../../main/pg-sherlock_holmes.txt
+Worker 4379:map task 1 completed
+Worker 4379: taskType map taskId 1 coming reportTaskDone
+2026/05/23 16:30:17 Map task 1 completed
+2026/05/23 16:30:17 c.nMap:8
+2026/05/23 16:30:17 0 Map task not completed!
+Worker 4379: successfully reported map task 1 done
+Worker 4379: got map task 3 on file ../../main/pg-grimm.txt
+Worker 4381:map task 0 completed
+Worker 4381: taskType map taskId 0 coming reportTaskDone
+2026/05/23 16:30:18 Map task 0 completed
+2026/05/23 16:30:18 c.nMap:8
+2026/05/23 16:30:18 2 Map task not completed!
+Worker 4381: successfully reported map task 0 done
+Worker 4381: got map task 4 on file ../../main/pg-being_ernest.txt
+Worker 4381:map task 4 completed
+Worker 4381: taskType map taskId 4 coming reportTaskDone
+2026/05/23 16:30:19 Map task 4 completed
+2026/05/23 16:30:19 c.nMap:8
+2026/05/23 16:30:19 2 Map task not completed!
+Worker 4381: successfully reported map task 4 done
+Worker 4381: got map task 5 on file ../../main/pg-dorian_gray.txt
+Worker 4380:map task 2 completed
+Worker 4380: taskType map taskId 2 coming reportTaskDone
+2026/05/23 16:30:19 Map task 2 completed
+2026/05/23 16:30:19 c.nMap:8
+2026/05/23 16:30:19 3 Map task not completed!
+Worker 4380: successfully reported map task 2 done
+Worker 4380: got map task 6 on file ../../main/pg-tom_sawyer.txt
+Worker 4379:map task 3 completed
+Worker 4379: taskType map taskId 3 coming reportTaskDone
+2026/05/23 16:30:19 Map task 3 completed
+2026/05/23 16:30:19 c.nMap:8
+2026/05/23 16:30:19 5 Map task not completed!
+Worker 4379: successfully reported map task 3 done
+Worker 4379: got map task 7 on file ../../main/pg-huckleberry_finn.txt
+Worker 4381:map task 5 completed
+Worker 4381: taskType map taskId 5 coming reportTaskDone
+2026/05/23 16:30:20 Map task 5 completed
+2026/05/23 16:30:20 c.nMap:8
+2026/05/23 16:30:20 6 Map task not completed!
+Worker 4381: successfully reported map task 5 done
+Worker 4381: no task available, waiting...
+Worker 4380:map task 6 completed
+Worker 4380: taskType map taskId 6 coming reportTaskDone
+2026/05/23 16:30:20 Map task 6 completed
+2026/05/23 16:30:20 c.nMap:8
+2026/05/23 16:30:20 7 Map task not completed!
+Worker 4380: successfully reported map task 6 done
+Worker 4380: no task available, waiting...
+Worker 4379:map task 7 completed
+Worker 4379: taskType map taskId 7 coming reportTaskDone
+2026/05/23 16:30:20 Map task 7 completed
+2026/05/23 16:30:20 c.nMap:8
+2026/05/23 16:30:20 All Map tasks completed!
+Worker 4379: successfully reported map task 7 done
+Worker 4379: got reduce task 0
+Worker 4379: reduce task 0 completed
+Worker 4379: taskType reduce taskId 0 coming reportTaskDone
+2026/05/23 16:30:21 Reduce task 0 completed
+Worker 4379: successfully reported reduce task 0 done
+Worker 4379: got reduce task 1
+Worker 4381: got reduce task 2
+Worker 4380: got reduce task 3
+Worker 4379: reduce task 1 completed
+Worker 4379: taskType reduce taskId 1 coming reportTaskDone
+2026/05/23 16:30:21 Reduce task 1 completed
+Worker 4379: successfully reported reduce task 1 done
+Worker 4379: got reduce task 4
+Worker 4380: reduce task 3 completed
+Worker 4380: taskType reduce taskId 3 coming reportTaskDone
+2026/05/23 16:30:21 Reduce task 3 completed
+Worker 4380: successfully reported reduce task 3 done
+Worker 4380: got reduce task 5
+Worker 4380: reduce task 5 completed
+Worker 4380: taskType reduce taskId 5 coming reportTaskDone
+2026/05/23 16:30:22 Reduce task 5 completed
+Worker 4380: successfully reported reduce task 5 done
+Worker 4380: got reduce task 6
+Worker 4381: reduce task 2 completed
+Worker 4381: taskType reduce taskId 2 coming reportTaskDone
+2026/05/23 16:30:22 Reduce task 2 completed
+Worker 4381: successfully reported reduce task 2 done
+Worker 4381: got reduce task 7
+Worker 4379: reduce task 4 completed
+Worker 4379: taskType reduce taskId 4 coming reportTaskDone
+2026/05/23 16:30:22 Reduce task 4 completed
+Worker 4379: successfully reported reduce task 4 done
+Worker 4379: got reduce task 8
+Worker 4381: reduce task 7 completed
+Worker 4381: taskType reduce taskId 7 coming reportTaskDone
+2026/05/23 16:30:23 Reduce task 7 completed
+Worker 4381: successfully reported reduce task 7 done
+Worker 4381: got reduce task 9
+Worker 4379: reduce task 8 completed
+Worker 4379: taskType reduce taskId 8 coming reportTaskDone
+2026/05/23 16:30:23 Reduce task 8 completed
+Worker 4379: successfully reported reduce task 8 done
+Worker 4379: no task available, waiting...
+Worker 4380: reduce task 6 completed
+Worker 4380: taskType reduce taskId 6 coming reportTaskDone
+2026/05/23 16:30:23 Reduce task 6 completed
+Worker 4380: successfully reported reduce task 6 done
+Worker 4380: no task available, waiting...
+Worker 4381: reduce task 9 completed
+Worker 4381: taskType reduce taskId 9 coming reportTaskDone
+2026/05/23 16:30:23 Reduce task 9 completed
+2026/05/23 16:30:23 All Reduce tasks completed!
+Worker 4381: successfully reported reduce task 9 done
+Worker 4381:exit signal received, shutting down
+Worker 4379:exit signal received, shutting down
+Worker 4380:exit signal received, shutting down
+--- PASS: TestWc (13.51s)
+=== RUN   TestIndexer
+2026/05/23 16:30:29 Coordinator initialized: 8 map tasks, 10 reduce tasks
+Worker 4762: got map task 1 on file ../../main/pg-metamorphosis.txt
+Worker 4763: got map task 0 on file ../../main/pg-frankenstein.txt
+Worker 4762:map task 1 completed
+Worker 4762: taskType map taskId 1 coming reportTaskDone
+2026/05/23 16:30:30 Map task 1 completed
+2026/05/23 16:30:30 c.nMap:8
+2026/05/23 16:30:30 0 Map task not completed!
+Worker 4762: successfully reported map task 1 done
+Worker 4762: got map task 2 on file ../../main/pg-sherlock_holmes.txt
+Worker 4763:map task 0 completed
+Worker 4763: taskType map taskId 0 coming reportTaskDone
+2026/05/23 16:30:30 Map task 0 completed
+2026/05/23 16:30:30 c.nMap:8
+2026/05/23 16:30:30 2 Map task not completed!
+Worker 4763: successfully reported map task 0 done
+Worker 4763: got map task 3 on file ../../main/pg-grimm.txt
+Worker 4762:map task 2 completed
+Worker 4762: taskType map taskId 2 coming reportTaskDone
+2026/05/23 16:30:30 Map task 2 completed
+2026/05/23 16:30:30 c.nMap:8
+2026/05/23 16:30:30 3 Map task not completed!
+Worker 4762: successfully reported map task 2 done
+Worker 4762: got map task 4 on file ../../main/pg-being_ernest.txt
+Worker 4762:map task 4 completed
+Worker 4762: taskType map taskId 4 coming reportTaskDone
+2026/05/23 16:30:30 Map task 4 completed
+2026/05/23 16:30:30 c.nMap:8
+2026/05/23 16:30:30 3 Map task not completed!
+Worker 4762: successfully reported map task 4 done
+Worker 4762: got map task 5 on file ../../main/pg-dorian_gray.txt
+Worker 4763:map task 3 completed
+Worker 4763: taskType map taskId 3 coming reportTaskDone
+2026/05/23 16:30:30 Map task 3 completed
+2026/05/23 16:30:30 c.nMap:8
+2026/05/23 16:30:30 5 Map task not completed!
+Worker 4763: successfully reported map task 3 done
+Worker 4763: got map task 6 on file ../../main/pg-tom_sawyer.txt
+Worker 4762:map task 5 completed
+Worker 4762: taskType map taskId 5 coming reportTaskDone
+2026/05/23 16:30:30 Map task 5 completed
+2026/05/23 16:30:30 c.nMap:8
+2026/05/23 16:30:30 6 Map task not completed!
+Worker 4762: successfully reported map task 5 done
+Worker 4762: got map task 7 on file ../../main/pg-huckleberry_finn.txt
+Worker 4763:map task 6 completed
+Worker 4763: taskType map taskId 6 coming reportTaskDone
+2026/05/23 16:30:30 Map task 6 completed
+2026/05/23 16:30:30 c.nMap:8
+2026/05/23 16:30:30 7 Map task not completed!
+Worker 4763: successfully reported map task 6 done
+Worker 4763: no task available, waiting...
+Worker 4762:map task 7 completed
+Worker 4762: taskType map taskId 7 coming reportTaskDone
+2026/05/23 16:30:30 Map task 7 completed
+2026/05/23 16:30:30 c.nMap:8
+2026/05/23 16:30:30 All Map tasks completed!
+Worker 4762: successfully reported map task 7 done
+Worker 4762: got reduce task 0
+Worker 4762: reduce task 0 completed
+Worker 4762: taskType reduce taskId 0 coming reportTaskDone
+2026/05/23 16:30:31 Reduce task 0 completed
+Worker 4762: successfully reported reduce task 0 done
+Worker 4762: got reduce task 1
+Worker 4762: reduce task 1 completed
+Worker 4762: taskType reduce taskId 1 coming reportTaskDone
+2026/05/23 16:30:31 Reduce task 1 completed
+Worker 4762: successfully reported reduce task 1 done
+Worker 4762: got reduce task 2
+Worker 4762: reduce task 2 completed
+Worker 4762: taskType reduce taskId 2 coming reportTaskDone
+2026/05/23 16:30:31 Reduce task 2 completed
+Worker 4762: successfully reported reduce task 2 done
+Worker 4762: got reduce task 3
+Worker 4762: reduce task 3 completed
+Worker 4762: taskType reduce taskId 3 coming reportTaskDone
+2026/05/23 16:30:31 Reduce task 3 completed
+Worker 4762: successfully reported reduce task 3 done
+Worker 4762: got reduce task 4
+Worker 4762: reduce task 4 completed
+Worker 4762: taskType reduce taskId 4 coming reportTaskDone
+2026/05/23 16:30:31 Reduce task 4 completed
+Worker 4762: successfully reported reduce task 4 done
+Worker 4762: got reduce task 5
+Worker 4762: reduce task 5 completed
+Worker 4762: taskType reduce taskId 5 coming reportTaskDone
+2026/05/23 16:30:31 Reduce task 5 completed
+Worker 4762: successfully reported reduce task 5 done
+Worker 4762: got reduce task 6
+Worker 4763: got reduce task 7
+Worker 4762: reduce task 6 completed
+Worker 4762: taskType reduce taskId 6 coming reportTaskDone
+2026/05/23 16:30:31 Reduce task 6 completed
+Worker 4762: successfully reported reduce task 6 done
+Worker 4762: got reduce task 8
+Worker 4763: reduce task 7 completed
+Worker 4763: taskType reduce taskId 7 coming reportTaskDone
+2026/05/23 16:30:31 Reduce task 7 completed
+Worker 4763: successfully reported reduce task 7 done
+Worker 4763: got reduce task 9
+Worker 4762: reduce task 8 completed
+Worker 4762: taskType reduce taskId 8 coming reportTaskDone
+2026/05/23 16:30:31 Reduce task 8 completed
+Worker 4762: successfully reported reduce task 8 done
+Worker 4762: no task available, waiting...
+Worker 4763: reduce task 9 completed
+Worker 4763: taskType reduce taskId 9 coming reportTaskDone
+2026/05/23 16:30:31 Reduce task 9 completed
+2026/05/23 16:30:31 All Reduce tasks completed!
+Worker 4763: successfully reported reduce task 9 done
+Worker 4763:exit signal received, shutting down
+Worker 4762:exit signal received, shutting down
+--- PASS: TestIndexer (7.45s)
+=== RUN   TestMapParallel
+2026/05/23 16:30:34 Coordinator initialized: 8 map tasks, 10 reduce tasks
+Worker 4890: got map task 0 on file ../../main/pg-frankenstein.txt
+Worker 4889: got map task 1 on file ../../main/pg-metamorphosis.txt
+Worker 4889:map task 1 completed
+Worker 4889: taskType map taskId 1 coming reportTaskDone
+Worker 4890:map task 0 completed
+Worker 4890: taskType map taskId 0 coming reportTaskDone
+2026/05/23 16:30:36 Map task 1 completed
+2026/05/23 16:30:36 c.nMap:8
+2026/05/23 16:30:36 0 Map task not completed!
+2026/05/23 16:30:36 Map task 0 completed
+2026/05/23 16:30:36 c.nMap:8
+2026/05/23 16:30:36 2 Map task not completed!
+Worker 4889: successfully reported map task 1 done
+Worker 4890: successfully reported map task 0 done
+Worker 4889: got map task 2 on file ../../main/pg-sherlock_holmes.txt
+Worker 4890: got map task 3 on file ../../main/pg-grimm.txt
+Worker 4889:map task 2 completed
+Worker 4889: taskType map taskId 2 coming reportTaskDone
+Worker 4890:map task 3 completed
+Worker 4890: taskType map taskId 3 coming reportTaskDone
+2026/05/23 16:30:37 Map task 2 completed
+2026/05/23 16:30:37 c.nMap:8
+2026/05/23 16:30:37 3 Map task not completed!
+Worker 4889: successfully reported map task 2 done
+2026/05/23 16:30:37 Map task 3 completed
+2026/05/23 16:30:37 c.nMap:8
+2026/05/23 16:30:37 4 Map task not completed!
+Worker 4890: successfully reported map task 3 done
+Worker 4889: got map task 4 on file ../../main/pg-being_ernest.txt
+Worker 4890: got map task 5 on file ../../main/pg-dorian_gray.txt
+Worker 4889:map task 4 completed
+Worker 4889: taskType map taskId 4 coming reportTaskDone
+2026/05/23 16:30:38 Map task 4 completed
+2026/05/23 16:30:38 c.nMap:8
+2026/05/23 16:30:38 5 Map task not completed!
+Worker 4889: successfully reported map task 4 done
+Worker 4889: got map task 6 on file ../../main/pg-tom_sawyer.txt
+Worker 4890:map task 5 completed
+Worker 4890: taskType map taskId 5 coming reportTaskDone
+2026/05/23 16:30:38 Map task 5 completed
+2026/05/23 16:30:38 c.nMap:8
+2026/05/23 16:30:38 6 Map task not completed!
+Worker 4890: successfully reported map task 5 done
+Worker 4890: got map task 7 on file ../../main/pg-huckleberry_finn.txt
+Worker 4889:map task 6 completed
+Worker 4889: taskType map taskId 6 coming reportTaskDone
+2026/05/23 16:30:39 Map task 6 completed
+2026/05/23 16:30:39 c.nMap:8
+2026/05/23 16:30:39 7 Map task not completed!
+Worker 4889: successfully reported map task 6 done
+Worker 4890:map task 7 completed
+Worker 4890: taskType map taskId 7 coming reportTaskDone
+Worker 4889: no task available, waiting...
+2026/05/23 16:30:39 Map task 7 completed
+2026/05/23 16:30:39 c.nMap:8
+2026/05/23 16:30:39 All Map tasks completed!
+Worker 4890: successfully reported map task 7 done
+Worker 4890: got reduce task 0
+Worker 4890: reduce task 0 completed
+Worker 4890: taskType reduce taskId 0 coming reportTaskDone
+2026/05/23 16:30:39 Reduce task 0 completed
+Worker 4890: successfully reported reduce task 0 done
+Worker 4890: got reduce task 1
+Worker 4890: reduce task 1 completed
+Worker 4890: taskType reduce taskId 1 coming reportTaskDone
+2026/05/23 16:30:39 Reduce task 1 completed
+Worker 4890: successfully reported reduce task 1 done
+Worker 4890: got reduce task 2
+Worker 4890: reduce task 2 completed
+Worker 4890: taskType reduce taskId 2 coming reportTaskDone
+2026/05/23 16:30:39 Reduce task 2 completed
+Worker 4890: successfully reported reduce task 2 done
+Worker 4890: got reduce task 3
+Worker 4890: reduce task 3 completed
+Worker 4890: taskType reduce taskId 3 coming reportTaskDone
+2026/05/23 16:30:39 Reduce task 3 completed
+Worker 4890: successfully reported reduce task 3 done
+Worker 4890: got reduce task 4
+Worker 4890: reduce task 4 completed
+Worker 4890: taskType reduce taskId 4 coming reportTaskDone
+2026/05/23 16:30:39 Reduce task 4 completed
+Worker 4890: successfully reported reduce task 4 done
+Worker 4890: got reduce task 5
+Worker 4890: reduce task 5 completed
+Worker 4890: taskType reduce taskId 5 coming reportTaskDone
+2026/05/23 16:30:39 Reduce task 5 completed
+Worker 4890: successfully reported reduce task 5 done
+Worker 4890: got reduce task 6
+Worker 4890: reduce task 6 completed
+Worker 4890: taskType reduce taskId 6 coming reportTaskDone
+2026/05/23 16:30:39 Reduce task 6 completed
+Worker 4890: successfully reported reduce task 6 done
+Worker 4890: got reduce task 7
+Worker 4890: reduce task 7 completed
+Worker 4890: taskType reduce taskId 7 coming reportTaskDone
+2026/05/23 16:30:39 Reduce task 7 completed
+Worker 4890: successfully reported reduce task 7 done
+Worker 4890: got reduce task 8
+Worker 4890: reduce task 8 completed
+Worker 4890: taskType reduce taskId 8 coming reportTaskDone
+2026/05/23 16:30:39 Reduce task 8 completed
+Worker 4890: successfully reported reduce task 8 done
+Worker 4890: got reduce task 9
+Worker 4890: reduce task 9 completed
+Worker 4890: taskType reduce taskId 9 coming reportTaskDone
+2026/05/23 16:30:39 Reduce task 9 completed
+2026/05/23 16:30:39 All Reduce tasks completed!
+Worker 4890: successfully reported reduce task 9 done
+Worker 4890:exit signal received, shutting down
+Worker 4889:exit signal received, shutting down
+--- PASS: TestMapParallel (8.04s)
+=== RUN   TestReduceParallel
+2026/05/23 16:30:42 Coordinator initialized: 8 map tasks, 10 reduce tasks
+Worker 5033: got map task 0 on file ../../main/pg-frankenstein.txt
+Worker 5031: got map task 1 on file ../../main/pg-metamorphosis.txt
+Worker 5031:map task 1 completed
+Worker 5031: taskType map taskId 1 coming reportTaskDone
+Worker 5033:map task 0 completed
+Worker 5033: taskType map taskId 0 coming reportTaskDone
+2026/05/23 16:30:43 Map task 1 completed
+2026/05/23 16:30:43 c.nMap:8
+2026/05/23 16:30:43 0 Map task not completed!
+Worker 5031: successfully reported map task 1 done
+2026/05/23 16:30:43 Map task 0 completed
+2026/05/23 16:30:43 c.nMap:8
+2026/05/23 16:30:43 2 Map task not completed!
+Worker 5033: successfully reported map task 0 done
+Worker 5031: got map task 2 on file ../../main/pg-sherlock_holmes.txt
+Worker 5033: got map task 3 on file ../../main/pg-grimm.txt
+Worker 5031:map task 2 completed
+Worker 5031: taskType map taskId 2 coming reportTaskDone
+Worker 5033:map task 3 completed
+2026/05/23 16:30:43 Map task 2 completed
+2026/05/23 16:30:43 c.nMap:8
+2026/05/23 16:30:43 3 Map task not completed!
+Worker 5033: taskType map taskId 3 coming reportTaskDone
+Worker 5031: successfully reported map task 2 done
+2026/05/23 16:30:43 Map task 3 completed
+2026/05/23 16:30:43 c.nMap:8
+2026/05/23 16:30:43 4 Map task not completed!
+Worker 5033: successfully reported map task 3 done
+Worker 5031: got map task 4 on file ../../main/pg-being_ernest.txt
+Worker 5033: got map task 5 on file ../../main/pg-dorian_gray.txt
+Worker 5031:map task 4 completed
+Worker 5031: taskType map taskId 4 coming reportTaskDone
+2026/05/23 16:30:43 Map task 4 completed
+2026/05/23 16:30:43 c.nMap:8
+2026/05/23 16:30:43 5 Map task not completed!
+Worker 5031: successfully reported map task 4 done
+Worker 5031: got map task 6 on file ../../main/pg-tom_sawyer.txt
+Worker 5033:map task 5 completed
+Worker 5033: taskType map taskId 5 coming reportTaskDone
+2026/05/23 16:30:43 Map task 5 completed
+2026/05/23 16:30:43 c.nMap:8
+2026/05/23 16:30:43 6 Map task not completed!
+Worker 5033: successfully reported map task 5 done
+Worker 5031:map task 6 completed
+Worker 5031: taskType map taskId 6 coming reportTaskDone
+2026/05/23 16:30:43 Map task 6 completed
+2026/05/23 16:30:43 c.nMap:8
+2026/05/23 16:30:43 7 Map task not completed!
+Worker 5033: got map task 7 on file ../../main/pg-huckleberry_finn.txt
+Worker 5031: successfully reported map task 6 done
+Worker 5031: no task available, waiting...
+Worker 5033:map task 7 completed
+Worker 5033: taskType map taskId 7 coming reportTaskDone
+2026/05/23 16:30:43 Map task 7 completed
+2026/05/23 16:30:43 c.nMap:8
+2026/05/23 16:30:43 All Map tasks completed!
+Worker 5033: successfully reported map task 7 done
+Worker 5033: got reduce task 0
+Worker 5031: got reduce task 1
+Worker 5033: reduce task 0 completed
+Worker 5033: taskType reduce taskId 0 coming reportTaskDone
+2026/05/23 16:30:44 Reduce task 0 completed
+Worker 5033: successfully reported reduce task 0 done
+Worker 5033: got reduce task 2
+Worker 5031: reduce task 1 completed
+Worker 5031: taskType reduce taskId 1 coming reportTaskDone
+2026/05/23 16:30:45 Reduce task 1 completed
+Worker 5031: successfully reported reduce task 1 done
+Worker 5031: got reduce task 3
+Worker 5033: reduce task 2 completed
+Worker 5033: taskType reduce taskId 2 coming reportTaskDone
+2026/05/23 16:30:45 Reduce task 2 completed
+Worker 5033: successfully reported reduce task 2 done
+Worker 5033: got reduce task 4
+Worker 5031: reduce task 3 completed
+Worker 5031: taskType reduce taskId 3 coming reportTaskDone
+2026/05/23 16:30:47 Reduce task 3 completed
+Worker 5031: successfully reported reduce task 3 done
+Worker 5031: got reduce task 5
+Worker 5033: reduce task 4 completed
+Worker 5033: taskType reduce taskId 4 coming reportTaskDone
+2026/05/23 16:30:47 Reduce task 4 completed
+Worker 5033: successfully reported reduce task 4 done
+Worker 5033: got reduce task 6
+Worker 5031: reduce task 5 completed
+Worker 5031: taskType reduce taskId 5 coming reportTaskDone
+2026/05/23 16:30:48 Reduce task 5 completed
+Worker 5031: successfully reported reduce task 5 done
+Worker 5031: got reduce task 7
+Worker 5031: reduce task 7 completed
+Worker 5031: taskType reduce taskId 7 coming reportTaskDone
+2026/05/23 16:30:48 Reduce task 7 completed
+Worker 5031: successfully reported reduce task 7 done
+Worker 5031: got reduce task 8
+Worker 5031: reduce task 8 completed
+Worker 5031: taskType reduce taskId 8 coming reportTaskDone
+2026/05/23 16:30:48 Reduce task 8 completed
+Worker 5033: reduce task 6 completed
+Worker 5033: taskType reduce taskId 6 coming reportTaskDone
+Worker 5031: successfully reported reduce task 8 done
+2026/05/23 16:30:48 Reduce task 6 completed
+Worker 5033: successfully reported reduce task 6 done
+Worker 5031: got reduce task 9
+Worker 5033: no task available, waiting...
+Worker 5031: reduce task 9 completed
+Worker 5031: taskType reduce taskId 9 coming reportTaskDone
+Worker 5033: no task available, waiting...
+2026/05/23 16:30:49 Reduce task 9 completed
+2026/05/23 16:30:49 All Reduce tasks completed!
+Worker 5031: successfully reported reduce task 9 done
+Worker 5031:exit signal received, shutting down
+Worker 5033:exit signal received, shutting down
+--- PASS: TestReduceParallel (10.04s)
+=== RUN   TestJobCount
+2026/05/23 16:30:52 Coordinator initialized: 8 map tasks, 10 reduce tasks
+Worker 5240: got map task 1 on file ../../main/pg-metamorphosis.txt
+Worker 5243: got map task 0 on file ../../main/pg-frankenstein.txt
+Worker 5241: got map task 2 on file ../../main/pg-sherlock_holmes.txt
+Worker 5242: got map task 3 on file ../../main/pg-grimm.txt
+Worker 5243:map task 0 completed
+Worker 5243: taskType map taskId 0 coming reportTaskDone
+2026/05/23 16:30:55 Map task 0 completed
+2026/05/23 16:30:55 c.nMap:8
+2026/05/23 16:30:55 1 Map task not completed!
+Worker 5243: successfully reported map task 0 done
+Worker 5243: got map task 4 on file ../../main/pg-being_ernest.txt
+Worker 5241:map task 2 completed
+Worker 5241: taskType map taskId 2 coming reportTaskDone
+2026/05/23 16:30:56 Map task 2 completed
+2026/05/23 16:30:56 c.nMap:8
+2026/05/23 16:30:56 1 Map task not completed!
+Worker 5241: successfully reported map task 2 done
+Worker 5241: got map task 5 on file ../../main/pg-dorian_gray.txt
+Worker 5240:map task 1 completed
+Worker 5240: taskType map taskId 1 coming reportTaskDone
+2026/05/23 16:30:56 Map task 1 completed
+2026/05/23 16:30:56 c.nMap:8
+2026/05/23 16:30:56 3 Map task not completed!
+Worker 5240: successfully reported map task 1 done
+Worker 5240: got map task 6 on file ../../main/pg-tom_sawyer.txt
+Worker 5242:map task 3 completed
+Worker 5242: taskType map taskId 3 coming reportTaskDone
+2026/05/23 16:30:57 Map task 3 completed
+2026/05/23 16:30:57 c.nMap:8
+2026/05/23 16:30:57 4 Map task not completed!
+Worker 5242: successfully reported map task 3 done
+Worker 5242: got map task 7 on file ../../main/pg-huckleberry_finn.txt
+Worker 5240:map task 6 completed
+Worker 5240: taskType map taskId 6 coming reportTaskDone
+2026/05/23 16:30:58 Map task 6 completed
+2026/05/23 16:30:58 c.nMap:8
+2026/05/23 16:30:58 4 Map task not completed!
+Worker 5240: successfully reported map task 6 done
+Worker 5240: no task available, waiting...
+Worker 5241:map task 5 completed
+Worker 5241: taskType map taskId 5 coming reportTaskDone
+2026/05/23 16:30:58 Map task 5 completed
+2026/05/23 16:30:58 c.nMap:8
+2026/05/23 16:30:58 4 Map task not completed!
+Worker 5241: successfully reported map task 5 done
+Worker 5241: no task available, waiting...
+Worker 5240: no task available, waiting...
+Worker 5241: no task available, waiting...
+Worker 5240: no task available, waiting...
+Worker 5243:map task 4 completed
+Worker 5243: taskType map taskId 4 coming reportTaskDone
+2026/05/23 16:31:00 Map task 4 completed
+2026/05/23 16:31:00 c.nMap:8
+2026/05/23 16:31:00 7 Map task not completed!
+Worker 5243: successfully reported map task 4 done
+Worker 5243: no task available, waiting...
+Worker 5241: no task available, waiting...
+Worker 5240: no task available, waiting...
+Worker 5242:map task 7 completed
+Worker 5242: taskType map taskId 7 coming reportTaskDone
+2026/05/23 16:31:01 Map task 7 completed
+2026/05/23 16:31:01 c.nMap:8
+2026/05/23 16:31:01 All Map tasks completed!
+Worker 5242: successfully reported map task 7 done
+Worker 5242: got reduce task 0
+Worker 5242: reduce task 0 completed
+Worker 5242: taskType reduce taskId 0 coming reportTaskDone
+2026/05/23 16:31:01 Reduce task 0 completed
+Worker 5242: successfully reported reduce task 0 done
+Worker 5242: got reduce task 1
+Worker 5242: reduce task 1 completed
+Worker 5242: taskType reduce taskId 1 coming reportTaskDone
+2026/05/23 16:31:01 Reduce task 1 completed
+Worker 5242: successfully reported reduce task 1 done
+Worker 5242: got reduce task 2
+Worker 5242: reduce task 2 completed
+Worker 5242: taskType reduce taskId 2 coming reportTaskDone
+2026/05/23 16:31:01 Reduce task 2 completed
+Worker 5242: successfully reported reduce task 2 done
+Worker 5242: got reduce task 3
+Worker 5242: reduce task 3 completed
+Worker 5242: taskType reduce taskId 3 coming reportTaskDone
+2026/05/23 16:31:01 Reduce task 3 completed
+Worker 5242: successfully reported reduce task 3 done
+Worker 5242: got reduce task 4
+Worker 5242: reduce task 4 completed
+Worker 5242: taskType reduce taskId 4 coming reportTaskDone
+2026/05/23 16:31:01 Reduce task 4 completed
+Worker 5242: successfully reported reduce task 4 done
+Worker 5242: got reduce task 5
+Worker 5242: reduce task 5 completed
+Worker 5242: taskType reduce taskId 5 coming reportTaskDone
+2026/05/23 16:31:01 Reduce task 5 completed
+Worker 5243: got reduce task 6
+Worker 5242: successfully reported reduce task 5 done
+Worker 5243: reduce task 6 completed
+Worker 5243: taskType reduce taskId 6 coming reportTaskDone
+2026/05/23 16:31:01 Reduce task 6 completed
+Worker 5242: got reduce task 7
+Worker 5243: successfully reported reduce task 6 done
+Worker 5242: reduce task 7 completed
+Worker 5242: taskType reduce taskId 7 coming reportTaskDone
+2026/05/23 16:31:01 Reduce task 7 completed
+Worker 5243: got reduce task 8
+Worker 5243: reduce task 8 completed
+Worker 5243: taskType reduce taskId 8 coming reportTaskDone
+Worker 5242: successfully reported reduce task 7 done
+2026/05/23 16:31:01 Reduce task 8 completed
+Worker 5243: successfully reported reduce task 8 done
+Worker 5242: got reduce task 9
+Worker 5242: reduce task 9 completed
+Worker 5242: taskType reduce taskId 9 coming reportTaskDone
+Worker 5243: no task available, waiting...
+2026/05/23 16:31:01 Reduce task 9 completed
+2026/05/23 16:31:01 All Reduce tasks completed!
+Worker 5242: successfully reported reduce task 9 done
+Worker 5242:exit signal received, shutting down
+Worker 5241:exit signal received, shutting down
+Worker 5240:exit signal received, shutting down
+Worker 5243:exit signal received, shutting down
+--- PASS: TestJobCount (12.04s)
+=== RUN   TestEarlyExit
+2026/05/23 16:31:04 Coordinator initialized: 8 map tasks, 10 reduce tasks
+Worker 5522: got map task 0 on file ../../main/pg-frankenstein.txt
+Worker 5520: got map task 2 on file ../../main/pg-sherlock_holmes.txt
+Worker 5523: got map task 1 on file ../../main/pg-metamorphosis.txt
+Worker 5522:map task 0 completed
+Worker 5523:map task 1 completed
+Worker 5523: taskType map taskId 1 coming reportTaskDone
+Worker 5522: taskType map taskId 0 coming reportTaskDone
+Worker 5520:map task 2 completed
+Worker 5520: taskType map taskId 2 coming reportTaskDone
+Worker 5521: got map task 3 on file ../../main/pg-grimm.txt
+2026/05/23 16:31:05 Map task 1 completed
+2026/05/23 16:31:05 c.nMap:8
+2026/05/23 16:31:05 0 Map task not completed!
+2026/05/23 16:31:05 Map task 2 completed
+2026/05/23 16:31:05 c.nMap:8
+2026/05/23 16:31:05 0 Map task not completed!
+Worker 5523: successfully reported map task 1 done
+2026/05/23 16:31:05 Map task 0 completed
+2026/05/23 16:31:05 c.nMap:8
+2026/05/23 16:31:05 3 Map task not completed!
+Worker 5520: successfully reported map task 2 done
+Worker 5522: successfully reported map task 0 done
+Worker 5523: got map task 4 on file ../../main/pg-being_ernest.txt
+Worker 5521:map task 3 completed
+Worker 5521: taskType map taskId 3 coming reportTaskDone
+Worker 5520: got map task 5 on file ../../main/pg-dorian_gray.txt
+2026/05/23 16:31:05 Map task 3 completed
+2026/05/23 16:31:05 c.nMap:8
+Worker 5523:map task 4 completed
+Worker 5523: taskType map taskId 4 coming reportTaskDone
+2026/05/23 16:31:05 4 Map task not completed!
+Worker 5522: got map task 6 on file ../../main/pg-tom_sawyer.txt
+Worker 5521: successfully reported map task 3 done
+2026/05/23 16:31:05 Map task 4 completed
+2026/05/23 16:31:05 c.nMap:8
+2026/05/23 16:31:05 5 Map task not completed!
+Worker 5523: successfully reported map task 4 done
+Worker 5521: got map task 7 on file ../../main/pg-huckleberry_finn.txt
+Worker 5520:map task 5 completed
+Worker 5520: taskType map taskId 5 coming reportTaskDone
+2026/05/23 16:31:05 Map task 5 completed
+2026/05/23 16:31:05 c.nMap:8
+2026/05/23 16:31:05 6 Map task not completed!
+Worker 5523: no task available, waiting...
+Worker 5520: successfully reported map task 5 done
+Worker 5522:map task 6 completed
+Worker 5522: taskType map taskId 6 coming reportTaskDone
+Worker 5520: no task available, waiting...
+2026/05/23 16:31:05 Map task 6 completed
+2026/05/23 16:31:05 c.nMap:8
+2026/05/23 16:31:05 7 Map task not completed!
+Worker 5521:map task 7 completed
+Worker 5521: taskType map taskId 7 coming reportTaskDone
+Worker 5522: successfully reported map task 6 done
+2026/05/23 16:31:05 Map task 7 completed
+2026/05/23 16:31:05 c.nMap:8
+2026/05/23 16:31:05 All Map tasks completed!
+Worker 5521: successfully reported map task 7 done
+Worker 5522: got reduce task 0
+Worker 5522: reduce task 0 completed
+Worker 5522: taskType reduce taskId 0 coming reportTaskDone
+Worker 5521: got reduce task 1
+2026/05/23 16:31:05 Reduce task 0 completed
+Worker 5522: successfully reported reduce task 0 done
+Worker 5521: reduce task 1 completed
+Worker 5521: taskType reduce taskId 1 coming reportTaskDone
+Worker 5522: got reduce task 2
+2026/05/23 16:31:05 Reduce task 1 completed
+Worker 5522: reduce task 2 completed
+Worker 5522: taskType reduce taskId 2 coming reportTaskDone
+Worker 5521: successfully reported reduce task 1 done
+2026/05/23 16:31:05 Reduce task 2 completed
+Worker 5522: successfully reported reduce task 2 done
+Worker 5521: got reduce task 3
+Worker 5522: got reduce task 4
+Worker 5522: reduce task 4 completed
+Worker 5522: taskType reduce taskId 4 coming reportTaskDone
+2026/05/23 16:31:05 Reduce task 4 completed
+Worker 5522: successfully reported reduce task 4 done
+Worker 5522: got reduce task 5
+Worker 5523: got reduce task 6
+Worker 5523: reduce task 6 completed
+Worker 5523: taskType reduce taskId 6 coming reportTaskDone
+Worker 5520: got reduce task 7
+2026/05/23 16:31:06 Reduce task 6 completed
+Worker 5520: reduce task 7 completed
+Worker 5523: successfully reported reduce task 6 done
+Worker 5520: taskType reduce taskId 7 coming reportTaskDone
+2026/05/23 16:31:06 Reduce task 7 completed
+Worker 5523: got reduce task 8
+Worker 5520: successfully reported reduce task 7 done
+Worker 5523: reduce task 8 completed
+Worker 5523: taskType reduce taskId 8 coming reportTaskDone
+2026/05/23 16:31:06 Reduce task 8 completed
+Worker 5520: got reduce task 9
+Worker 5520: reduce task 9 completed
+Worker 5520: taskType reduce taskId 9 coming reportTaskDone
+Worker 5523: successfully reported reduce task 8 done
+2026/05/23 16:31:06 Reduce task 9 completed
+Worker 5520: successfully reported reduce task 9 done
+Worker 5523: no task available, waiting...
+Worker 5520: no task available, waiting...
+Worker 5523: no task available, waiting...
+Worker 5520: no task available, waiting...
+Worker 5521: reduce task 3 completed
+Worker 5521: taskType reduce taskId 3 coming reportTaskDone
+2026/05/23 16:31:08 Reduce task 3 completed
+Worker 5523: no task available, waiting...
+Worker 5521: successfully reported reduce task 3 done
+Worker 5522: reduce task 5 completed
+Worker 5522: taskType reduce taskId 5 coming reportTaskDone
+Worker 5520: no task available, waiting...
+Worker 5521: no task available, waiting...
+2026/05/23 16:31:08 Reduce task 5 completed
+2026/05/23 16:31:08 All Reduce tasks completed!
+Worker 5522: successfully reported reduce task 5 done
+Worker 5522:exit signal received, shutting down
+Worker 5523:exit signal received, shutting down
+Worker 5520:exit signal received, shutting down
+Worker 5521:exit signal received, shutting down
+--- PASS: TestEarlyExit (7.06s)
+=== RUN   TestCrashWorker
+2026/05/23 16:31:12 Coordinator initialized: 8 map tasks, 10 reduce tasks
+Worker 5710: got map task 1 on file ../../main/pg-metamorphosis.txt
+Worker 5709: got map task 2 on file ../../main/pg-sherlock_holmes.txt
+Worker 5708: got map task 0 on file ../../main/pg-frankenstein.txt
+Worker 5710:map task 1 completed
+Worker 5710: taskType map taskId 1 coming reportTaskDone
+2026/05/23 16:31:13 Map task 1 completed
+2026/05/23 16:31:13 c.nMap:8
+2026/05/23 16:31:13 0 Map task not completed!
+Worker 5710: successfully reported map task 1 done
+Worker 5710: got map task 3 on file ../../main/pg-grimm.txt
+Worker 5729: got map task 4 on file ../../main/pg-being_ernest.txt
+Worker 5729:map task 4 completed
+Worker 5729: taskType map taskId 4 coming reportTaskDone
+2026/05/23 16:31:13 Map task 4 completed
+2026/05/23 16:31:13 c.nMap:8
+2026/05/23 16:31:13 0 Map task not completed!
+Worker 5729: successfully reported map task 4 done
+Worker 5729: got map task 5 on file ../../main/pg-dorian_gray.txt
+Worker 5730: got map task 6 on file ../../main/pg-tom_sawyer.txt
+Worker 5729:map task 5 completed
+Worker 5729: taskType map taskId 5 coming reportTaskDone
+2026/05/23 16:31:21 Map task 5 completed
+2026/05/23 16:31:21 c.nMap:8
+2026/05/23 16:31:21 0 Map task not completed!
+Worker 5729: successfully reported map task 5 done
+Worker 5729: got map task 7 on file ../../main/pg-huckleberry_finn.txt
+Worker 5729:map task 7 completed
+Worker 5729: taskType map taskId 7 coming reportTaskDone
+2026/05/23 16:31:21 Map task 7 completed
+2026/05/23 16:31:21 c.nMap:8
+2026/05/23 16:31:21 0 Map task not completed!
+Worker 5729: successfully reported map task 7 done
+Worker 5729: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5708:map task 0 completed
+Worker 5708: taskType map taskId 0 coming reportTaskDone
+2026/05/23 16:31:22 Map task 0 completed
+2026/05/23 16:31:22 c.nMap:8
+2026/05/23 16:31:22 2 Map task not completed!
+Worker 5708: successfully reported map task 0 done
+Worker 5708: no task available, waiting...
+Worker 5730:map task 6 completed
+Worker 5730: taskType map taskId 6 coming reportTaskDone
+2026/05/23 16:31:22 Map task 6 completed
+2026/05/23 16:31:22 c.nMap:8
+2026/05/23 16:31:22 2 Map task not completed!
+Worker 5730: successfully reported map task 6 done
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+2026/05/23 16:31:23 Map task 2 timed out, reassigning
+Worker 5708: got map task 2 on file ../../main/pg-sherlock_holmes.txt
+2026/05/23 16:31:23 Map task 3 timed out, reassigning
+Worker 5932: got map task 3 on file ../../main/pg-grimm.txt
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5932:map task 3 completed
+Worker 5932: taskType map taskId 3 coming reportTaskDone
+2026/05/23 16:31:31 Map task 3 completed
+2026/05/23 16:31:31 c.nMap:8
+2026/05/23 16:31:31 2 Map task not completed!
+Worker 5932: successfully reported map task 3 done
+Worker 5932: no task available, waiting...
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5932: no task available, waiting...
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+2026/05/23 16:31:33 Map task 2 timed out, reassigning
+Worker 5932: got map task 2 on file ../../main/pg-sherlock_holmes.txt
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5730: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 5932:map task 2 completed
+Worker 5932: taskType map taskId 2 coming reportTaskDone
+2026/05/23 16:31:35 Map task 2 completed
+2026/05/23 16:31:35 c.nMap:8
+2026/05/23 16:31:35 All Map tasks completed!
+Worker 5932: successfully reported map task 2 done
+Worker 5932: got reduce task 0
+Worker 6169: got reduce task 1
+Worker 6169: reduce task 1 completed
+Worker 6169: taskType reduce taskId 1 coming reportTaskDone
+2026/05/23 16:31:35 Reduce task 1 completed
+Worker 6169: successfully reported reduce task 1 done
+Worker 6169: got reduce task 2
+Worker 5730: got reduce task 3
+Worker 5730: reduce task 3 completed
+Worker 5730: taskType reduce taskId 3 coming reportTaskDone
+2026/05/23 16:31:35 Reduce task 3 completed
+Worker 5730: successfully reported reduce task 3 done
+Worker 5730: got reduce task 4
+Worker 5730: reduce task 4 completed
+Worker 5730: taskType reduce taskId 4 coming reportTaskDone
+2026/05/23 16:31:35 Reduce task 4 completed
+Worker 5730: successfully reported reduce task 4 done
+Worker 5730: got reduce task 5
+Worker 6175: got reduce task 6
+Worker 6175: reduce task 6 completed
+Worker 6175: taskType reduce taskId 6 coming reportTaskDone
+2026/05/23 16:31:35 Reduce task 6 completed
+Worker 6175: successfully reported reduce task 6 done
+Worker 6175: got reduce task 7
+Worker 6175: reduce task 7 completed
+Worker 6175: taskType reduce taskId 7 coming reportTaskDone
+2026/05/23 16:31:35 Reduce task 7 completed
+Worker 6175: successfully reported reduce task 7 done
+Worker 6175: got reduce task 8
+Worker 6175: reduce task 8 completed
+Worker 6175: taskType reduce taskId 8 coming reportTaskDone
+2026/05/23 16:31:35 Reduce task 8 completed
+Worker 6175: successfully reported reduce task 8 done
+Worker 6175: got reduce task 9
+Worker 6169: reduce task 2 completed
+Worker 6169: taskType reduce taskId 2 coming reportTaskDone
+Worker 6181: no task available, waiting...
+2026/05/23 16:31:35 Reduce task 2 completed
+Worker 6169: successfully reported reduce task 2 done
+Worker 6169: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6181: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6181: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6181: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6181: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6181: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6181: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6181: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6181: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 6181: no task available, waiting...
+Worker 5729: no task available, waiting...
+2026/05/23 16:31:46 Reduce task 0 timed out, reassingning
+2026/05/23 16:31:46 Reduce task 5 timed out, reassingning
+Worker 6181: got reduce task 0
+Worker 6169: got reduce task 5
+2026/05/23 16:31:46 Reduce task 9 timed out, reassingning
+Worker 6433: got reduce task 9
+Worker 5729: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6433: reduce task 9 completed
+Worker 6433: taskType reduce taskId 9 coming reportTaskDone
+2026/05/23 16:31:47 Reduce task 9 completed
+Worker 6433: successfully reported reduce task 9 done
+Worker 6433: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6433: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6433: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6169: reduce task 5 completed
+Worker 6169: taskType reduce taskId 5 coming reportTaskDone
+2026/05/23 16:31:50 Reduce task 5 completed
+Worker 6169: successfully reported reduce task 5 done
+Worker 6169: no task available, waiting...
+Worker 6433: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 6433: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 6433: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 6433: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 6433: no task available, waiting...
+Worker 5729: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 6433: no task available, waiting...
+2026/05/23 16:31:56 Reduce task 0 timed out, reassingning
+Worker 5729: got reduce task 0
+Worker 6169: no task available, waiting...
+Worker 6433: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 6433: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 6433: no task available, waiting...
+Worker 6169: no task available, waiting...
+Worker 6433: no task available, waiting...
+Worker 5729: reduce task 0 completed
+Worker 5729: taskType reduce taskId 0 coming reportTaskDone
+2026/05/23 16:32:00 Reduce task 0 completed
+2026/05/23 16:32:00 All Reduce tasks completed!
+Worker 5729: successfully reported reduce task 0 done
+Worker 5729:exit signal received, shutting down
+Worker 6169:exit signal received, shutting down
+Worker 6433:exit signal received, shutting down
+Worker 6717:exit signal received, shutting down
+Worker 6724:exit signal received, shutting down
+Worker 6727:exit signal received, shutting down
+Worker 6743:exit signal received, shutting down
+--- PASS: TestCrashWorker (51.19s)
+PASS
+ok  	6.5840/mr	110.361s
